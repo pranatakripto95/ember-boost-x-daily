@@ -23,10 +23,11 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 // What an X post address looks like, as X's Share button gives it:
 // https://x.com/<handle>/status/<digits>. The house also reads the same
-// address on twitter.com (with www. or mobile. in front), so accept those
-// forms too; anything else is not a post address we can hand in.
+// address on twitter.com (with www. or mobile. in front), and the
+// /i/web/status/<digits> form X uses on the web, so accept those forms
+// too; anything else is not a post address we can hand in.
 const POST_ADDRESS =
-  /^https:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/[A-Za-z0-9_]+\/status\/\d+$/;
+  /^https:\/\/(www\.|mobile\.)?(x\.com|twitter\.com)\/(?:[A-Za-z0-9_]+\/status|i\/web\/status)\/\d+$/;
 
 function fail(message: string): never {
   console.error(`Ember Boost X Daily: ${message}`);
